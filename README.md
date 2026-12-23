@@ -10,13 +10,13 @@ A browser simulation of a twin inverted-V robot with **eight Tonegawa SSPS-105 h
 
 ## Live browser demonstration
 
-[![Watch the live simulator recording](docs/media/guide-view.png)](docs/media/twin-v-live-demo.mp4)
+[![Animated preview of the live simulator recording](docs/media/twin-v-live-preview.gif)](docs/media/twin-v-live-demo.mp4)
 
 [Watch or download the live recording (MP4)](docs/media/twin-v-live-demo.mp4)
 
 A 33-second excerpt recorded in the live browser simulator and converted to H.264 for playback compatibility. The supplied excerpt is preserved; the main state panel identifies the active mode.
 
-<!-- LIVE_VIDEO_ATTACHMENT -->
+The preview above animates inline on GitHub. Open the MP4 for the full-resolution recording with playback controls. Static frames from the recording are shown below.
 
 The primary video captures the running browser application. Its robot motion, scene, and telemetry come from the simulator. It demonstrates software behavior under the stated assumptions, rather than physical robot performance.
 
