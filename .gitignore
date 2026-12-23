@@ -1,0 +1,6 @@
+node_modules/
+.sites-runtime/
+recordings/raw/
+*.log
+
+outputs/

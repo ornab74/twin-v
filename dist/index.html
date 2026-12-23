@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b111b">
+  <meta name="description" content="An interactive research simulation of a twin inverted-V robotic guide, synthetic Wi-Fi CSI sensing, electrical dynamics, and controlled mobility experiments.">
+  <title>Twin-V Guide Lab — Live Research Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Twin-V Guide Lab home"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M3 28 14 6l11 22M20 28 31 6l12 22"/><circle cx="3" cy="29" r="2.5"/><circle cx="25" cy="29" r="2.5"/><circle cx="20" cy="29" r="2.5"/><circle cx="43" cy="29" r="2.5"/></svg><span>TWIN-V <b>GUIDE LAB</b><small>ROBOTICS · SENSING · POWER</small></span></a>
+  <div class="header-center"><span class="live-indicator"></span><span id="runLabel">INITIALIZING</span><span class="chip">SI units</span><span class="chip muted">Uncalibrated research model</span></div>
+  <div class="header-actions"><button id="assumptionsBtn" class="ghost">Model notes</button><button id="exportBtn" class="ghost">Export data</button><button id="recordDataBtn" class="ghost" hidden>Recording data</button><button id="recordBtn" class="record"><span class="record-dot"></span> Record demo</button></div>
+</header>
+<main class="workspace">
+ <aside class="controls panel">
+  <div class="panel-kicker">CONTROL ROOM</div>
+  <h1>One chassis.<br>Two test environments.</h1>
+  <div class="segmented modes" role="group" aria-label="Simulation environment"><button class="active" id="guideMode">Aisle guidance</button><button id="labMode">Mobility lab</button></div>
+  <section id="guideControls">
+   <label for="scenario">Test scenario</label><select id="scenario"><option value="aisle">Aisle navigation</option><option value="crossing">Crossing shopper</option><option value="cart">Cart in the route</option><option value="package">Dropped package</option><option value="dropout">Radio dropout</option><option value="weak">Low-reflectivity object</option></select>
+   <label for="goal">Guide destination</label><select id="goal"><option value="pharmacy">Pharmacy</option><option value="household">Household</option><option value="checkout">Checkout</option></select>
+   <label for="sensorMode">Perception experiment</label><select id="sensorMode"><option value="calibrated">Synthetic calibrated CSI</option><option value="strict">Strict CSI-only hold</option></select>
+   <p class="control-help" id="sensorHelp">Controlled synthetic coverage is assumed. This does not establish safe real-world detection.</p>
+  </section>
+  <section id="labControls" hidden>
+   <div class="lab-note">Unoccupied test arena. Reduced-order dynamics; no person is guided here.</div>
+   <div class="lab-buttons"><button id="twoWheelBtn">Two-wheel study</button><button id="hopBtn">Charge &amp; hop</button><button id="forwardHopBtn">Forward-hop study</button><button id="bounceBtn">Bounce sequence</button><button id="settleBtn">Settle chassis</button></div>
+   <label for="hopEnergy">Abstract spring energy <output id="hopEnergyOut">90 J</output></label><input type="range" id="hopEnergy" min="20" max="160" value="90" step="5">
+   <p class="control-help">W / S: drive · A / D: turn. Forward-hop uses an assumed 55° launch direction. Obstacle clearance is not validated.</p>
+  </section>
+  <div class="transport"><button id="playBtn" class="primary">Pause simulation</button><button id="resetBtn" class="icon-btn" title="Reset scenario" aria-label="Reset scenario">↺</button></div>
+  <button id="stopBtn" class="emergency"><span>■</span> EMERGENCY STOP</button>
+  <div class="divider"></div>
+  <label for="speed">Travel speed limit <output id="speedOut">0.55 m/s</output></label><input id="speed" type="range" min="0.15" max="0.9" step="0.05" value="0.55">
+  <label for="stance">V opening angle <output id="stanceOut">35°</output></label><input id="stance" type="range" min="20" max="52" step="1" value="35"><div class="range-labels"><span>Narrow / high</span><span>Wide / low</span></div>
+  <label for="timeScale">Simulation rate</label><div class="segmented small" id="timeScale"><button data-rate="0.5">0.5×</button><button class="active" data-rate="1">1×</button><button data-rate="2">2×</button></div>
+  <details class="settings"><summary>Radio &amp; power experiments</summary>
+   <label for="noise">Channel noise <output id="noiseOut">0.012</output></label><input id="noise" type="range" min="0" max="0.1" step="0.002" value="0.012">
+   <label for="packetLoss">Packet loss <output id="lossOut">0%</output></label><input id="packetLoss" type="range" min="0" max="0.9" step="0.05" value="0">
+   <label for="soc">Initial battery charge <output id="socOut">90%</output></label><input id="soc" type="range" min="5" max="100" step="5" value="90">
+   <button id="brownoutBtn" class="ghost full">Inject power fault</button>
+   <label class="check"><input type="checkbox" id="voice"> Spoken guidance cues</label>
+  </details>
+  <div class="spec-note"><b>8 hinge servos + 4 wheel motors</b><span>SSPS-105 hinge model · assumed wheel drives</span><span>Generic retail layout · no real store data</span></div>
+ </aside>
+ <section class="center-stack">
+  <div class="viewport panel">
+   <div class="scene-toolbar"><div class="scene-title"><span id="sceneIcon">◈</span><div><b id="sceneName">Retail guidance trial</b><small id="sceneSubtitle">Synthetic store · deterministic seed 39</small></div></div><div class="segmented cameras" id="cameraButtons"><button data-camera="orbit" class="active">Orbit</button><button data-camera="follow">Follow</button><button data-camera="top">Top</button><button data-camera="robot">Onboard view</button></div></div>
+   <div id="scene"><div id="loading"><div class="loader"></div><strong>Building the simulation</strong><span>Loading local engine and 3D assets…</span></div></div>
+   <div class="scene-overlays"><div class="model-badge" id="perceptionBadge">SYNTHETIC CSI · ASSUMED COVERAGE</div><div class="recording-badge" id="recordingBadge" hidden>● RECORDING <span id="recordTime">00:00</span></div><div class="scene-legend"><label><input type="checkbox" id="showRF" checked><i class="cyan"></i> RF links</label><label><input type="checkbox" id="showEstimate" checked><i class="orange"></i> Estimates</label><label><input type="checkbox" id="showTruth"><i class="red"></i> Truth evaluator</label></div></div>
+   <div class="decision-bar"><div class="decision-icon" id="decisionIcon">◉</div><div class="decision-copy"><b id="decisionState">STARTING</b><span id="decisionReason">Waiting for the first sensor estimate</span></div><div class="speed-live"><b id="speedLive">0.00</b><span>m/s</span></div><div class="speed-live"><b id="clearanceLive">—</b><span>estimated m</span></div></div>
+   <div class="scene-hint">Drag to orbit · scroll to zoom · physical units are meters</div>
+  </div>
+  <section class="telemetry panel">
+   <div class="telemetry-heading"><div><span class="panel-kicker">LIVE TELEMETRY</span><h2 id="telemetryTitle">Channel response &amp; electrical load</h2></div><div class="segmented small" id="telemetryTabs"><button class="active" data-tab="channel">CSI</button><button data-tab="power">Power</button><button data-tab="joints">Actuators</button></div></div>
+   <div id="channelTab" class="telemetry-content"><div class="chart-wrap"><div class="chart-head"><b>OFDM channel amplitude</b><span>64 synthetic subcarriers</span></div><canvas id="csiChart"></canvas></div><div class="chart-wrap"><div class="chart-head"><b>Phase / channel residual</b><span>modeled I/Q response</span></div><canvas id="phaseChart"></canvas></div></div>
+   <div id="powerTab" class="telemetry-content" hidden><div class="chart-wrap"><div class="chart-head"><b>DC bus demand</b><span>amps over simulated time</span></div><canvas id="powerChart"></canvas></div><div class="chart-wrap"><div class="chart-head"><b>Battery voltage</b><span>open circuit &amp; loaded</span></div><canvas id="voltageChart"></canvas></div></div>
+   <div id="jointsTab" hidden><div id="jointGrid" class="joint-grid"></div></div>
+  </section>
+ </section>
+ <aside class="inspector">
+  <section class="panel sensor-card"><div class="section-title"><h2>Perception &amp; stop logic</h2><span class="tag" id="sensorTag">SIMULATED</span></div><div class="confidence-line"><span>Channel estimate confidence</span><b id="confidence">—</b></div><div class="meter"><i id="confidenceBar"></i></div><div class="metric-grid"><div><span>Stopping envelope</span><b id="stoppingDistance">—</b></div><div><span>Estimate age</span><b id="estimateAge">—</b></div><div><span>Packet delivery</span><b id="packetDelivery">—</b></div><div><span>Estimated targets</span><b id="estimatedCount">0</b></div></div><div id="anchorList" class="anchor-list"></div><p class="tiny-note">Sensing model only. A high score is not a safety guarantee.</p></section>
+  <section class="panel power-card"><div class="section-title"><h2>Electrical system</h2><span class="tag">24 V / 12 V</span></div><div class="battery-row"><div class="battery-shape"><i id="batteryFill"></i></div><b id="batteryPercent">90%</b><span id="batteryVoltage">24.0 V</span></div><div class="metric-grid"><div><span>Pack current</span><b id="packCurrent">0.0 A</b></div><div><span>Power</span><b id="packPower">0 W</b></div><div><span>Energy used</span><b id="energyUsed">0.00 Wh</b></div><div><span>Hottest servo</span><b id="maxTemp">25°C</b></div></div><div class="wheel-loads" id="wheelLoads"></div></section>
+  <section class="panel evaluator-card"><div class="section-title"><h2>Ground-truth evaluator</h2><span class="tag muted">NOT CONTROL INPUT</span></div><div class="metric-grid"><div><span>Contacts</span><b id="collisions">0</b></div><div><span>Minimum true gap</span><b id="trueGap">—</b></div></div><div id="evaluationNote" class="evaluation-note">World truth is used only to score the trial.</div></section>
+  <section class="panel event-card"><div class="section-title"><h2>Decision log</h2><button id="clearLogBtn" class="text-btn">Clear</button></div><ol id="eventLog" aria-live="polite" aria-relevant="additions"></ol></section>
+ </aside>
+</main>
+<footer class="statusbar"><span><i class="status-dot"></i><span id="statusText">Loading engine</span></span><span id="clock">t = 0.00 s</span><span id="fps">— fps</span><span>Fixed step 1/120 s</span><span id="captureStatus">Browser-local simulation</span></footer>
+<dialog id="notesDialog"><div class="dialog-head"><div><div class="panel-kicker">MODEL CARD</div><h2>What this simulator establishes</h2></div><button id="closeNotes" class="icon-btn" aria-label="Close model notes">×</button></div><div class="dialog-body"><p>This is a runnable, assumption-based research simulator in SI units. It is <strong>not a calibrated 1:1 digital twin</strong>, a real Wi-Fi CSI receiver, or validation of a mobility aid for a blind person.</p><div class="note-grid"><section><h3>Implemented</h3><ul><li>Eight modeled hinge servos and four wheel drives.</li><li>Fixed-step chassis motion, braking, battery sag, motor current and thermal estimates.</li><li>Synthetic multipath channel data, a channel-based estimator and confidence/dropout handling.</li><li>Guide stop/hold logic, separate lab hopping and two-wheel experiments.</li><li>Independent collision evaluator, live telemetry and recording.</li></ul></section><section><h3>Assumptions that matter</h3><ul><li>Mass, inertia, wheel motors, battery and joint geometry are provisional.</li><li>Published maximum SSPS-105 torque is not a continuous-duty rating.</li><li>The CSI model is a sparse-path approximation, not a full-wave RF solver.</li><li>Calibrated mode assumes a controlled sensor setup. Strict CSI-only mode cannot certify free space.</li><li>Hop energy and balance dynamics are reduced-order abstractions.</li><li>Follower avatar is a motion proxy, not a human-response model.</li></ul></section></div><p>A no-contact run is evidence about this scenario and these parameters only. It cannot prove detection of every real-world object, safe stopping with a person, or real robot performance.</p><h3>Sources &amp; implementation</h3><ul class="source-list"><li><a href="https://www.tomo-ele.co.jp/tomoSSPS/product02.html" target="_blank" rel="noopener">SSPS-105 manufacturer specifications</a></li><li><a href="https://documentation.espressif.com/esp-csi/master/README.md" target="_blank" rel="noopener">Espressif CSI programming guide</a></li><li><a href="https://github.com/espressif/esp-csi/blob/master/README.md" target="_blank" rel="noopener">ESP-CSI setup assumptions and limitations</a></li><li><a href="https://threejs.org/" target="_blank" rel="noopener">Three.js 0.180.0 rendering library</a></li></ul><button id="exportConfigBtn" class="primary">Download model parameters</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

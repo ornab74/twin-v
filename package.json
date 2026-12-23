@@ -1,0 +1,20 @@
+{
+  "name": "twin-v-guide-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Assumption-based robotic mobility and synthetic CSI simulator",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "layout": "node scripts/generate-layout.mjs",
+    "render:video": "node scripts/render-video.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

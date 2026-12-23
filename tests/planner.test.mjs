@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import{planRoute}from'../dist/engine/planner.js';import{createWorld}from'../dist/engine/world.js';
+test('A* reaches each goal without cutting inflated shelf corners',()=>{const w=createWorld({scenario:'clear'}),r=.74;for(const goal of w.goals){const p=planRoute({bounds:w.bounds,shelves:w.shelves},w.start,goal,{radius:r});assert.ok(p.ok,goal.id);for(let j=1;j<p.points.length;j++){const a=p.points[j-1],b=p.points[j],n=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/.05);for(let i=0;i<=n;i++){const x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;for(const s of w.shelves)assert.ok(Math.hypot(Math.max(Math.abs(x-s.x)-s.width/2,0),Math.max(Math.abs(y-s.y)-s.depth/2,0))>r-.01);}}}});
+test('rejects a goal inside a shelf',()=>{const w=createWorld();const p=planRoute(w,w.start,w.shelves[0]);assert.equal(p.ok,false);assert.deepEqual(p.points,[]);});
+test('unknown object positions do not enter prior-map planning',()=>{const w=createWorld();const a=planRoute(w,w.start,w.goals[0]);w.obstacles=[{x:0,y:3,width:3,depth:3}];assert.deepEqual(a.points,planRoute(w,w.start,w.goals[0]).points);});

@@ -1,0 +1,6 @@
+scenario,mode,outcome,distanceM,finalStatus,minEvaluationClearanceM,boundingDiscOverlapSteps,stopCount,energyWh,maxCurrentA
+"clear","calibrated-synthetic","EXPECTED_ROUTE_MOTION",18.1002,"ARRIVED",0.4162,0,0,2.702,24.4864
+"aisle","calibrated-synthetic","REVIEW_REQUIRED",12.0904,"GUIDING",-0.6509,730,2,2.8138,24.5121
+"dropout","calibrated-synthetic","REVIEW_REQUIRED",12.0904,"GUIDING",-0.6509,730,2,2.8138,24.5121
+"weak","calibrated-synthetic","EXPECTED_LIMITATION_EXPOSED",18.1002,"ARRIVED",-1.0171,207,0,2.702,24.4864
+"clear","strict","EXPECTED_HOLD",0,"SENSOR_HOLD",2.7912,0,0,2.6338,7.579
